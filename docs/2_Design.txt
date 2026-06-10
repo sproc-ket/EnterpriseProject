@@ -1,0 +1,54 @@
+Design Documentation
+====================
+
+1. Why These Tools?
+----------------------------------
+- Python was picked because it’s easy to use for the kind of data work this project needs.
+- Tkinter gives us a simple desktop interface that doesn’t need extra installation hassle.
+- pandas makes CSV processing fast and straightforward.
+- scikit-learn lets us build a transparent linear regression forecast.
+- CSV files are a good fit because they are common in spreadsheets and can be exported from
+  other business systems.
+
+2. Skills and Training
+------------------------------------
+Skills needed:
+- Python coding and desktop GUI basics.
+- Working with data using pandas.
+- Simple machine learning ideas like regression.
+- Designing an interface that feels easy to use.
+- Handling files and showing clear error messages.
+
+Training needs:
+- Users just need a short intro on loading CSV files and reading forecast results.
+- A one-page quick-start guide is enough because the interface uses familiar buttons and lists.
+- Built-in status messages and logs help people use the app confidently.
+
+3. User Experience Design
+--------------------------
+- The workflow is split into three steps: load data, pick a product, then forecast and export.
+- The product list shows the key inventory details quickly.
+- When a product is selected, the app shows stock and sales history before forecasting.
+- Status messages give feedback without confusing technical terms.
+
+4. Data Science Approach
+-------------------------
+- A linear trend model forecasts the next period based on past monthly sales.
+- It’s easy to understand and works well for smaller datasets.
+- Each product is forecast independently using its own history.
+- A safety stock buffer is added so recommendations are more cautious.
+
+5. System Models and Structure
+----------------------------------
+See `docs/system_models.txt` for:
+- Level 0 and Level 1 data flow diagrams.
+- The data model and system flowchart.
+- A storyboard of the user steps.
+- The decision logic for reorder quantity.
+
+6. Why This Setup Works
+----------------------------------------
+- A simple desktop app is a good fit for small businesses that want an offline tool.
+- Open-source libraries keep costs low and make the solution easier to maintain.
+- CSV input fits with how many teams already work with spreadsheets.
+- Exporting reports makes it easy to share results with purchasing or inventory teams.

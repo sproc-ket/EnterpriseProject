@@ -1,0 +1,9 @@
+ProductID,ProductName,Category,CurrentStock,SalesJan,SalesFeb,SalesMar,SalesApr,SalesMay,SalesJun
+P101,Office Toner,Supplies,24,18,22,20,24,28,30
+P102,Winter Gloves,Apparel,15,12,14,18,16,20,21
+P103,Coffee Beans,Food,40,32,36,40,38,42,45
+P104,USB Chargers,Electronics,10,8,11,14,16,15,18
+P105,Reusable Bottles,Home,27,22,26,30,28,29,33
+P106,Wireless Mice,Electronics,8,6,9,10,12,13,12
+P107,Desk Plants,Home,18,14,16,18,20,18,19
+P108,Event Badges,Office,100,86,90,95,92,110,108

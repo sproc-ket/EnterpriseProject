@@ -1,0 +1,76 @@
+Development Documentation
+=========================
+
+1. Project Planning
+-------------------
+This project moved through simple, practical steps: figure out the problem, plan the solution, build the system, and test it.
+
+There’s a Gantt chart and a budget plan to keep the work visible and manageable.
+See `docs/gantt_chart.csv` and `docs/budget.csv`.
+
+2. Collaboration and Management
+--------------------------------
+The project was built as if one person was handling everything, with the idea of handing it over to a client.
+The plan focused on:
+- using standard libraries and CSV files so the app is easy to maintain,
+- exporting reports so stakeholders can review results,
+- keeping data loading, forecasting, and reporting separate,
+- building a simple interface with clear buttons and feedback.
+
+3. Implementation Plan
+----------------------
+What the app needs:
+- A Windows or macOS laptop with Python installed.
+- Local CSV files, so no server setup is required.
+- A desktop interface that can work with spreadsheet exports.
+
+Training:
+- A short workshop or quick video can show users how to load data, choose products, forecast, and export.
+- Built-in logs and status messages make the app easier to use.
+- A quick-start guide is in the README.
+
+How it was put together:
+- Delivered as a lightweight desktop tool.
+- Designed for direct use on one machine.
+
+Testing approach:
+- Functional testing checks loading, forecasting, and exporting.
+- Acceptance testing uses sample data to confirm the workflow.
+- Edge cases are included to make sure validation works.
+
+Risk analysis:
+- Risk: malformed CSV input.
+  Mitigation: check required columns and show clear error messages.
+- Risk: weak forecasts from short history.
+  Mitigation: require at least three months of sales data and use a clear trend model.
+- Risk: user confusion.
+  Mitigation: keep the UI simple and label controls clearly.
+- Risk: local file issues.
+  Mitigation: never overwrite original data and export reports as new files.
+
+4. Enterprise Project Solution
+------------------------------
+The app is a working desktop tool built with Python and Tkinter.
+It supports core business activities like:
+- choosing inventory items,
+- reviewing sales history,
+- forecasting demand,
+- calculating reorder quantities,
+- exporting reports.
+
+Process diary highlights:
+- Day 1: chose the problem and set the scope.
+- Day 2: designed the UI and wrote the requirements.
+- Day 3: built CSV loading and data display.
+- Day 4: added forecasting and reorder logic.
+- Day 5: added report export and wrote documentation.
+- Day 6: prepared testing docs and the presentation.
+
+How it ties back to the problem:
+- It helps small businesses make better ordering choices and cut stock risk.
+- The tools were chosen for usability and low cost.
+- The interface is built for fast, practical use.
+
+How it feels to use:
+- The app reads sales history, forecasts demand, and exports helpful recommendations.
+- The workflow is meant for business users with little training.

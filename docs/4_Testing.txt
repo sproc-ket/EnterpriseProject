@@ -1,0 +1,90 @@
+Testing Documentation
+=====================
+
+1. Testing Objectives
+---------------------
+The goal of testing is to make sure the app:
+- loads inventory and sales CSV files correctly,
+- shows available products and stock levels,
+- forecasts the next period for selected products,
+- calculates reorder amounts with safety stock,
+- exports reorder reports without changing the original data,
+- handles bad or missing data without crashing.
+
+2. Test Categories
+------------------
+- Functional testing
+- Data validation testing
+- Error handling testing
+- User experience testing
+- Export and integration testing
+
+3. Test Environment
+-------------------
+- Windows or macOS desktop with Python 3.x
+- Packages installed from `requirements.txt`
+- Sample sales CSV data in `data/sample_sales_data.csv`
+
+4. Test Plan
+------------
+Functional tests:
+- Load valid sample data and check the product list appears.
+- Select a product and make sure sales history appears.
+- Forecast demand and verify the results and reorder quantity show up.
+- Export a reorder report and confirm a CSV file is created.
+
+Validation tests:
+- Load a CSV missing required columns and check that an error shows.
+- Load a file with fewer than three sales months and confirm it is rejected.
+- Try to select a product before loading data and see that the app warns the user.
+
+Acceptance tests:
+- Use the sample dataset for a full workflow: load, select, forecast, export.
+- Check that the exported report includes the forecast and reorder quantity.
+
+5. Test Cases
+-------------
+Test Case 1: Load Sample Data
+- Action: click "Load Sample Data".
+- Expected: the app loads the products and shows the file as loaded.
+
+Test Case 2: Forecast Product Demand
+- Action: select a product and click "Forecast Demand".
+- Expected: the forecast shows, safety stock is added, and reorder quantity appears.
+
+Test Case 3: Export Report
+- Action: after forecasting, click "Export Reorder Report".
+- Expected: a new CSV file is saved with forecast results.
+
+Test Case 4: Invalid CSV
+- Action: load a CSV missing `ProductID` or `CurrentStock`.
+- Expected: an error dialog explains what’s missing.
+
+Test Case 5: Insufficient History
+- Action: load a product with fewer than three sales months.
+- Expected: the app shows a clear error and asks for more data.
+
+6. Verification and Validation
+------------------------------
+Verification:
+- Check the app against the requirements in the problem analysis.
+- Make sure UI controls and logs act as expected.
+
+Validation:
+- Confirm the system helps with order planning.
+- Verify the forecast report matches the sample data and the app logic.
+
+7. Maintenance and Operation
+----------------------------
+- The README explains how to use the app.
+- The app and data stay local, so maintenance is mostly package updates and keeping the CSV format consistent.
+- Updates usually mean changing the Python script and sharing the CSV templates again.
+
+8. Risk Analysis
+----------------
+- Risk: bad CSV input.
+  - Mitigation: validate columns and show obvious warnings.
+- Risk: weak forecasts from too little data.
+  - Mitigation: require at least three months of sales history and use a clear trend method.
+- Risk: users misunderstanding the recommendations.
+  - Mitigation: add supporting text and export a readable report.

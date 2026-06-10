@@ -1,0 +1,80 @@
+Inventory Demand Forecasting System
+===================================
+
+1. Problem Definition
+---------------------
+Lots of small retail and hospitality businesses find it hard to keep inventory
+balanced. They either run out of stock or keep too much on hand because they don’t
+have an easy way to guess future demand.
+
+This project was picked because it helps solve a real business challenge, especially
+for shops that need a straightforward way to plan orders and manage stock.
+
+2. Opportunity Analysis
+-----------------------
+What this project can do:
+- Help small businesses order smarter.
+- Cut down on stockouts and excess inventory by forecasting demand.
+- Offer a simple tool that non-technical staff can use.
+
+What it covers:
+- Load sales history from CSV files.
+- Forecast next-period demand for each product.
+- Suggest reorder amounts using current stock and a safety margin.
+- Export reorder recommendations for procurement.
+
+What it does not cover:
+- ERP system integration.
+- Real-time inventory sync across multiple stores.
+- Advanced time-series models beyond a simple trend forecast.
+
+3. Requirements and Limits
+--------------------------------
+What it should do:
+- Load inventory and sales data from CSV files.
+- Show products, categories, and stock levels.
+- Forecast demand for a selected product.
+- Calculate reorder amounts with safety stock.
+- Export recommendations to CSV.
+
+How it should feel:
+- Easy to use.
+- Quick enough for small to medium product lists.
+- Able to handle bad or missing data clearly.
+- Helpful status messages and logs.
+
+What we worked within:
+- The input needs a CSV file with required columns.
+- Forecasts use a simple linear trend model instead of a full forecasting suite.
+- The app is built for a single user on a desktop.
+
+4. Success Criteria
+-------------------
+- A valid sales CSV loads without crashing.
+- The product list shows inventory items correctly.
+- Forecasts produce a number for a selected product.
+- Reorder reports export cleanly and keep data intact.
+- The interface is easy enough for someone without technical training.
+
+5. How Requirements Were Decided
+---------------------------
+The requirements came from looking at small business inventory problems, learning how people often use spreadsheets, and checking what makes a helpful forecasting tool. We also thought about what potential users would want from a simple desktop app.
+
+6. Tools and Process
+----------------------
+Tools:
+- Python and Tkinter for the app.
+- pandas for working with CSV files.
+- scikit-learn for the linear regression forecast.
+
+Process:
+- Keep the design focused on the user.
+- Build the app in stages.
+- Add validation and clear error messages.
+- Make exporting reports easy for handover.
+
+7. Why This Setup?
+------------------------------
+A desktop app works well for small businesses that want something offline and low-cost.
+The tools are open source and easy to maintain, and using CSV files means the system
+fits with how many teams already work.

@@ -1,0 +1,103 @@
+System Models and Diagrams
+===========================
+
+1. Level 0 Data Flow Diagram
+----------------------------
+
+  [User] --> (Inventory Demand Forecasting System)
+  (Inventory Demand Forecasting System) --> [Sales CSV File]
+  (Inventory Demand Forecasting System) --> [Forecast Recommendation Report]
+
+2. Level 1 Data Flow Diagram
+----------------------------
+
+  [User]
+    |
+    v
+  (User Interface)
+    |-- loads --> [CSV Sales Data]
+    |-- selects --> [Product Record]
+    |-- requests --> (Forecast Engine)
+    |-- saves --> [Reorder Report]
+    v
+  (Forecast Engine)
+    |-- processes --> [Sales History]
+    |-- outputs --> [Demand Forecast]
+
+3. Data Schema
+-------------
+
+Product Dataset Columns:
+- ProductID: unique product identifier
+- ProductName: product description
+- Category: product group
+- CurrentStock: current inventory level
+- SalesJan, SalesFeb, SalesMar, ...: monthly sales history
+
+Reorder Report Columns:
+- ProductID
+- ProductName
+- Category
+- CurrentStock
+- DemandForecast
+- SafetyStock
+- ReorderQuantity
+
+4. Storyboard
+-------------
+
+Scene 1: The user opens the app and sees a simple header, load buttons, and an empty list.
+Scene 2: The user loads the sample data or their own CSV and the product list appears.
+Scene 3: The user picks a product and sees stock details and sales history.
+Scene 4: The user clicks "Forecast Demand" and the app shows the predicted demand and reorder quantity.
+Scene 5: The user exports a reorder report to share with procurement.
+
+5. Decision Tree for Reorder Quantity
+-------------------------------------
+
+Start
+  |
+  v
+Is a product selected?
+  | Yes
+  v
+Is there at least 3 months of sales data?
+  | Yes -> Fit a linear trend model and predict next period demand.
+  | No  -> Show an error and ask for more sales history.
+  v
+Calculate safety stock = max(5, 25% of forecast).
+  v
+Calculate reorder = forecast + safety stock - current stock.
+  v
+If reorder < 0 then reorder = 0.
+  v
+Show the recommendation.
+
+6. System Flowchart
+-------------------
+
+[Start]
+  |
+  v
+[Load CSV Data]
+  |
+  v
+[Check required columns and sales history]
+  |
+  v
+[Show product list]
+  |
+  v
+[Pick an item]
+  |
+  v
+[Compute forecast]
+  |
+  v
+[Calculate reorder recommendation]
+  |
+  v
+[Export report]
+  |
+  v
+[End]

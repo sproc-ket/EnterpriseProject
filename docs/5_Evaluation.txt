@@ -1,0 +1,44 @@
+Evaluation Report
+=================
+
+1. System Performance
+---------------------
+- The app loads the sample sales CSV and shows inventory items cleanly.
+- Forecasts are made with a linear trend model based on past monthly sales.
+- Reorder amounts are calculated using forecast demand plus a safety stock buffer.
+- Exported reorder reports keep the original data and save to a new CSV file.
+
+2. How It Matches the Requirements
+------------------------------
+- The tool gives a simple way to plan inventory and order stock.
+- The documentation covers the main project stages: problem, design, build, and test.
+- The project uses tools that are a good fit for this kind of work.
+- The interface is designed for business users, not technical experts.
+
+3. Training and Maintenance
+---------------------------
+- Users only need basic training to load data, pick products, forecast, and export.
+- The README quick-start guide makes onboarding easier.
+- Maintenance is light: keep Python packages updated and keep the CSV format consistent.
+
+4. Evaluation Against Criteria
+------------------------------
+- Problem definition: the app helps with stock planning and demand prediction.
+- Success criteria: data loads, forecasts appear, reports export, and users get clear feedback.
+- Tests show the workflow works as expected.
+
+5. Future Improvements
+----------------------
+- Add a full preview table for all products.
+- Add batch forecasting for multiple products.
+- Add more advanced time-series models.
+- Let users edit reorder rules and supplier lead times.
+- Add a database backend to track inventory over time.
+
+6. Social, Ethical, and Legal Notes
+--------------------------------------------
+- The app uses only product and sales data, not personal information.
+- Forecasts are described as recommendations, not absolute decisions.
+- Users should still review forecasts before making big buying choices.
+- The CSV export helps keep data portable and easy to share.
+- Clear warnings and validation help prevent bad inventory decisions.

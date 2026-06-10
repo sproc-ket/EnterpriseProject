@@ -2,7 +2,7 @@ import os  # Provides operating system path utilities for file location and exis
 import sys  # Provides access to Python runtime environment information
 import tkinter as tk  # Imports the tkinter library for GUI components under the alias tk
 from tkinter import filedialog, messagebox, ttk  # Imports file dialog, message box, and themed widget helpers
-
+import numpy as np  # Imports NumPy for numerical array handling
 import pandas as pd  # Imports pandas for CSV reading and DataFrame manipulation
 from sklearn.linear_model import LinearRegression  # Imports linear regression for demand forecasting
 
